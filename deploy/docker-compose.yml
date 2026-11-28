@@ -7,14 +7,23 @@
 #   - memory limits so ERPNext cannot starve the other apps on the server
 #
 # Set in Coolify's Environment Variables tab:
-#   SITE_NAME     = demo.afromanager.net               (the first business site)
-#   FRAPPE_IMAGE  = ghcr.io/<your-github-account>/afromanager
-#   FRAPPE_VERSION = latest
+#   SITE_NAME           = demo.afromanager.net   (the first business site)
+#
+#   Image built on this server (deploy/build-on-server.sh):
+#     FRAPPE_IMAGE       = afromanager
+#     FRAPPE_VERSION     = local
+#     FRAPPE_PULL_POLICY = never
+#
+#   Image built by GitHub Actions (ghcr.io):
+#     FRAPPE_IMAGE       = ghcr.io/tagasimon/afromanager
+#     FRAPPE_VERSION     = latest
+#     FRAPPE_PULL_POLICY = always
 
 x-frappe: &frappe
   image: ${FRAPPE_IMAGE:-frappe/erpnext}:${FRAPPE_VERSION:-v16.61.0}
-  # always fetch the newest build of the image on redeploy
-  pull_policy: always
+  # always: fetch the newest build from the registry on every deploy
+  # never:  use the image built on this server (deploy/build-on-server.sh)
+  pull_policy: ${FRAPPE_PULL_POLICY:-always}
   volumes:
     - sites:/home/frappe/frappe-bench/sites
     - logs:/home/frappe/frappe-bench/logs

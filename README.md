@@ -34,9 +34,9 @@ updates can't undo it.
 
 An `.svg` with the same name takes priority over the `.png`.
 
-Push to `main` → GitHub builds a new image (Actions tab) → redeploy in
-Coolify → run the migrate command below so existing businesses pick up
-the new logos.
+Push to `main`, build the image (on the server, or by GitHub Actions),
+redeploy in Coolify, then run the migrate command below so existing
+businesses pick up the change.
 
 ## Repository layout
 
@@ -47,9 +47,28 @@ Dockerfile                   official ERPNext image + this app
 .github/workflows/           builds ghcr.io/<account>/afromanager on every push to main
 deploy/docker-compose.yml    paste into Coolify (Docker Compose Empty)
 deploy/new-tenant.sh         adds a business:  ./new-tenant.sh kazinga-lodge
+deploy/build-on-server.sh    builds the image on the server from this repo
 ```
 
+## Building the image
+
+Two ways; pick one with Coolify's environment variables (see the top of
+`deploy/docker-compose.yml`).
+
+- **On the server** (works without GitHub Actions):
+  `bash /root/afro-manager/deploy/build-on-server.sh`, then Redeploy in Coolify.
+  Coolify: `FRAPPE_IMAGE=afromanager`, `FRAPPE_VERSION=local`, `FRAPPE_PULL_POLICY=never`.
+- **GitHub Actions**: every push to `main` publishes `ghcr.io/tagasimon/afromanager`.
+  Coolify: `FRAPPE_IMAGE=ghcr.io/tagasimon/afromanager`, `FRAPPE_VERSION=latest`,
+  `FRAPPE_PULL_POLICY=always`.
+
 ## Server commands
+
+Install or update the add-a-business script:
+
+```bash
+cp /root/afro-manager/deploy/new-tenant.sh /root/new-tenant.sh && chmod +x /root/new-tenant.sh
+```
 
 Find the backend container:
 
@@ -72,5 +91,6 @@ docker exec $B bench --site all migrate
 
 ## Upgrading ERPNext
 
-Change `ERPNEXT_VERSION` in `.github/workflows/build-image.yml`, push,
-redeploy in Coolify, then run the migrate command above.
+Change `ERPNEXT_VERSION` in `.github/workflows/build-image.yml` and
+`BASE_IMAGE` in `Dockerfile`, push, build, redeploy in Coolify, then run
+the migrate command above (after a backup).
