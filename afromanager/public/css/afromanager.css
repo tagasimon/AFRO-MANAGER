@@ -1,0 +1,54 @@
+/* Afro Manager brand colours (see branding/AFRO-MANAGER-BRANDING.md).
+   Change these values to rebrand. */
+:root {
+	--afro-green: #0f6e56; /* primary brand: active navigation */
+	--afro-green-tint: rgba(15, 110, 86, 0.09); /* background of the active item */
+	--afro-gold: #e0a526; /* accent */
+	--afro-charcoal: #262626; /* primary buttons, text */
+	--afro-charcoal-hover: #3a3a3a;
+	--afro-charcoal-active: #1a1a1a;
+	--afro-white: #ffffff;
+}
+
+/* Primary buttons (Save, Submit, New, Continue...): charcoal per the brand guide.
+   Coloured buttons such as red Delete keep their own colours. */
+.es-button:not([data-theme]):not(.btn-danger),
+.es-button[data-theme="gray"]:not(.btn-danger) {
+	--bt-solid-bg: var(--afro-charcoal);
+	--bt-solid-bg-hover: var(--afro-charcoal-hover);
+	--bt-solid-bg-active: var(--afro-charcoal-active);
+	--bt-solid-fg: var(--afro-white);
+}
+.btn.btn-primary:not(.btn-danger) {
+	background-color: var(--afro-charcoal);
+	border-color: var(--afro-charcoal);
+	color: var(--afro-white);
+}
+.btn.btn-primary:not(.btn-danger):hover {
+	background-color: var(--afro-charcoal-hover);
+	border-color: var(--afro-charcoal-hover);
+}
+
+/* Active navigation in brand green: the module in the left icon rail
+   and the current page in the sidebar. */
+.dock-item.active,
+.standard-sidebar-item.active-sidebar {
+	background-color: var(--afro-green-tint) !important;
+}
+.dock-item.active,
+.dock-item.active *,
+.standard-sidebar-item.active-sidebar,
+.standard-sidebar-item.active-sidebar * {
+	color: var(--afro-green) !important;
+	--icon-stroke: var(--afro-green);
+}
+
+/* Sign-in page: the horizontal wordmark (see public/js/afromanager-web.js).
+   Kept at its natural aspect ratio with clear space around it. */
+.page-card-head img.app-logo.afro-wordmark,
+img.app-logo.afro-wordmark {
+	max-height: 44px;
+	max-width: 100%;
+	width: auto;
+	margin-bottom: 8px;
+}
