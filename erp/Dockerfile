@@ -1,8 +1,10 @@
 # syntax=docker/dockerfile:1
 # AfroManager image = the official ERPNext image + the afromanager app.
 #
-# Built automatically by .github/workflows/build-image.yml.
-# To move to a newer ERPNext later, change ERPNEXT_VERSION in that workflow.
+# Build context is this erp/ folder:
+#   on the server:  deploy/build-on-server.sh
+#   on GitHub:      .github/workflows/build-image.yml
+# To move to a newer ERPNext, change BASE_IMAGE here and ERPNEXT_VERSION in the workflow.
 ARG BASE_IMAGE=frappe/erpnext:v16.61.0
 FROM ${BASE_IMAGE}
 

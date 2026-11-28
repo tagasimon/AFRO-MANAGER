@@ -3,3 +3,6 @@ __pycache__/
 *.egg-info/
 .DS_Store
 node_modules/
+
+# Claude desktop app scratch folder
+Claude outputs/

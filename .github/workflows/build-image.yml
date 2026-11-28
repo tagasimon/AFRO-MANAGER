@@ -1,10 +1,13 @@
 name: Build AfroManager image
 
-# Runs on every push to main, or by hand from the Actions tab.
+# Runs when erp/ changes on main, or by hand from the Actions tab.
 # Publishes ghcr.io/<your-github-account>/afromanager:latest
 on:
   push:
     branches: [main]
+    paths:
+      - "erp/**"
+      - ".github/workflows/build-image.yml"
   workflow_dispatch:
 
 permissions:
@@ -47,7 +50,7 @@ jobs:
             --label org.opencontainers.image.description="Afro Manager (ERPNext ${ERPNEXT_VERSION} + afromanager app)" \
             --tag ${{ steps.meta.outputs.image }}:latest \
             --tag ${{ steps.meta.outputs.image }}:${ERPNEXT_VERSION}-${{ github.run_number }} \
-            .
+            erp
 
       - name: Smoke test (app installed and importable)
         run: |

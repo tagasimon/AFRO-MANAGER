@@ -20,7 +20,7 @@ else
 fi
 
 echo "Building $IMAGE..."
-docker build -t "$IMAGE" "$DIR"
+docker build -t "$IMAGE" "$DIR/erp"
 
 cat <<MSG
 
