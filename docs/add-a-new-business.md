@@ -11,7 +11,8 @@ Collect from the business:
 - **Business name**, for example Kazinga Lodge Ltd.
 - **Short web name**: lowercase letters, numbers and dashes only, for
   example `kazinga-lodge`. It becomes the address
-  `kazinga-lodge.afromanager.net` and is hard to change later.
+  `kazinga-lodge.afromanager.net` and is hard to change later. A few names
+  such as `mail` and `www` are [reserved](email-setup.md#reserved-names).
 - **Owner's name and email**.
 - **Currency** (usually UGX) and **financial year**: July–June or
   January–December.
@@ -70,9 +71,9 @@ The wizard takes a minute or two to finish.
 | Manager who sees everything | Accounts Manager, Sales Manager, Purchase Manager, Stock Manager |
 | Owner / admin only | System Manager |
 
-4. **Set their password.** Until outgoing email is set up (step 4), the
-   system can't email a welcome link, so set a password from the server
-   terminal:
+4. **Set their password.** Until email is set up (see
+   [email-setup.md](email-setup.md)), the system can't email a welcome
+   link, so set a password from the server terminal:
 
    ```bash
    B=$(docker ps --filter label=com.docker.compose.service=backend --format '{{.Names}} {{.Image}}' | awk '$2 ~ /afromanager/ {print $1; exit}')
@@ -87,8 +88,9 @@ The wizard takes a minute or two to finish.
 - **Their logo on invoices and receipts:** search *Letter Head*, create one
   with the business's logo, and tick *Default*. This is separate from the
   Afro Manager branding, which stays.
-- **Outgoing email**, so invoices and password resets can be emailed:
-  search *Email Account* and add the business's (or a shared) mailbox.
+- **Their own email address** for invoices and replies: see
+  [email-setup.md](email-setup.md#layer-2-a-businesss-own-mailbox-optional).
+  Without it, email goes out from the platform sender once that is set up.
 - **Customers, suppliers and items from Excel:** search *Data Import*.
 - **Opening balances:** search *Opening Invoice Creation Tool* and
   *Journal Entry*.
@@ -120,6 +122,7 @@ rights.
 |---|---|
 | `... already exists. Nothing done.` | That web name is taken. Pick another, or the business was already created. |
 | `Invalid name` | Use only lowercase letters, numbers and dashes. |
+| `... is reserved` | That name is kept for email or other services. Choose another. |
 | `Could not find the running ERPNext backend container` | Afro Manager isn't running. Check the resource in Coolify and redeploy. |
 | Browser: "site can't be reached" | Typo in the address, or your device cached an old DNS answer; try a private window. |
 | Page says `... does not exist.` | No business with that name. List them with the command in [server-operations.md](server-operations.md#list-all-businesses). |

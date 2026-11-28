@@ -15,6 +15,12 @@ if [[ ! "$name" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?$ ]]; then
   echo "Invalid name '$name': use lowercase letters, numbers and dashes only." >&2
   exit 1
 fi
+# Names kept for email and other services (see docs/email-setup.md).
+case "$name" in
+  www|mail|send|smtp|imap|api|app|admin|status|docs|help|support|blog)
+    echo "'$name' is reserved for Afro Manager's own services. Choose another name." >&2
+    exit 1 ;;
+esac
 site="$name.$DOMAIN"
 
 # Find the running ERPNext backend container (Coolify adds a suffix to its name).
